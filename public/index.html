@@ -1150,6 +1150,11 @@ footer a { display: inline-block; padding: 6px 4px; }
           <h3>引っ越しで後期高齢者医療はどうなる？</h3>
           <p>県外は負担区分等証明書を14日以内に。年金天引きは止まる。</p>
         </a>
+        <a href="/blog/hikkoshi-nenkin.html" class="blog-card">
+          <span class="blog-tag">年金</span>
+          <h3>引っ越しで年金の手続きはいる？</h3>
+          <p>マイナンバーと結びついていれば原則不要。届け出がいる人も。</p>
+        </a>
         <a href="/blog/hikkoshi-shogaisha-techo.html" class="blog-card">
           <span class="blog-tag">福祉</span>
           <h3>引っ越しで障害者手帳はどうなる？</h3>
@@ -1346,7 +1351,7 @@ function baseTasks() {
   ];
   if (cross) {
     t.push({ id:'kokuho', cat:'admin', name:'国民健康保険の切替', dl:dateOffset(m,14), p:'high', detail:'前の市区町村で脱退、新しい市区町村で加入する（14日以内）。会社の健康保険に入っている人は不要。', guide:'/blog/hikkoshi-kokuho.html' });
-    t.push({ id:'nenkin', cat:'admin', name:'国民年金の住所変更', dl:dateOffset(m,14), p:'mid',  detail:'日本年金機構によると、マイナンバーと基礎年金番号が結びついていれば、原則として届出は不要。結びついているかは「ねんきんネット」などで確認できる。' });
+    t.push({ id:'nenkin', cat:'admin', name:'国民年金の住所変更', dl:dateOffset(m,14), p:'mid',  detail:'日本年金機構によると、マイナンバーと基礎年金番号が結びついていれば、原則として届出は不要。結びついているかは「ねんきんネット」などで確認できる。', guide:'/blog/hikkoshi-nenkin.html' });
   }
   if (o.rent) {
     t.unshift({ id:'rental', cat:'housing', name:'賃貸の解約通知', dl:dateOffset(m,-30), p:'high', detail:'契約書で解約予告期間（国土交通省の標準契約書では30日前。1か月前・2か月前の契約もある）と連絡のしかたを確認し、管理会社・大家さんに連絡する。', guide:'/blog/hikkoshi-kaiyaku-tsuchi.html' });
@@ -1988,6 +1993,7 @@ function updateNotifBtn() {
   <a href="/blog/hikkoshi-jiritsu-shien.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">自立支援医療</a>
   <a href="/blog/hikkoshi-kaigo-hoken.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">介護保険</a>
   <a href="/blog/hikkoshi-kouki-koureisha.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">後期高齢者医療</a>
+  <a href="/blog/hikkoshi-nenkin.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">年金</a>
   <a href="/blog/hikkoshi-shogaisha-techo.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">障害者手帳</a>
   <a href="/blog/hikkoshi-zairyu-card.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">在留カード</a>
   <a href="/blog/hikkoshi-lifeline-tetsuzuki.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">ライフライン</a>
