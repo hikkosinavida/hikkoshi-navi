@@ -1346,6 +1346,7 @@ function baseTasks() {
     { id:'electric',  cat:'utility', name:'電気の停止・開始',            dl:dateOffset(m,-7),  p:'high', detail:'今の住所の停止と、新しい住所の開始を申し込む。Webで手続きできる会社も多い。', guide:'/blog/hikkoshi-lifeline-tetsuzuki.html' },
     { id:'gas',       cat:'utility', name:'ガスの停止・開始',            dl:dateOffset(m,-7),  p:'high', detail:'開栓には立ち会いが必要なことが多いので、早めに日時を予約する。', guide:'/blog/hikkoshi-lifeline-tetsuzuki.html' },
     { id:'water',     cat:'utility', name:'水道の停止・開始',            dl:dateOffset(m,-7),  p:'mid',  detail:'水道局などにWebや電話で申し込む。窓口は地域によって違う。', guide:'/blog/hikkoshi-lifeline-tetsuzuki.html' },
+    { id:'hason',     cat:'housing', name:'荷物と家の傷の確認',           dl:dateOffset(m,7),   p:'mid',  detail:'引っ越し業者に頼んだら、荷ほどきのときに、こわれた物・なくなった物、床や壁の傷がないか確かめる。見つけたら写真を撮って業者に連絡する。業者に知らせる期限は、荷物を受け取った日から3か月以内（標準引越運送約款第25条）。確かめる時期（1週間）は引越ナビの目安。', guide:'/blog/hikkoshi-hason.html' },
     { id:'post',      cat:'admin',   name:'郵便物の転送届',              dl:dateOffset(m,-14), p:'high', detail:'届け出てから転送の登録まで3〜7営業日。転送期間は届け出た日から1年間。e転居でも届け出られる。', link:'https://www.post.japanpost.jp/service/tenkyo/', linkLabel:'e転居', guide:'/blog/hikkoshi-yubin-tenso.html' },
     { id:'move_out',  cat:'admin',   name:'転出届（現住所の役所）',       dl:dateOffset(m,-14), p:'high', detail:'引っ越す前に、今の市区町村に届け出る（いつから出せるかは自治体によって違う）。マイナンバーカードがあれば、マイナポータルからオンラインでも出せる。', guide:'/blog/hikkoshi-tenshutsu-tennyu.html' },
     { id:'move_in',   cat:'admin',   name:'転入届（新住所の役所）',       dl:dateOffset(m,14),  p:'high', detail:'引っ越した日から14日以内に、新しい市区町村に届け出る（住民基本台帳法）。', guide:'/blog/hikkoshi-tenshutsu-tennyu.html' },
