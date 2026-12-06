@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hikkosi-navi.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://hikkosi-navi.com/blog/hikkoshi-kokuho.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -296,13 +296,13 @@
   </url>
   <url>
     <loc>https://hikkosi-navi.com/blog/</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hikkosi-navi.com/about.html</loc>
-    <lastmod>2026-09-22</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -434,7 +434,7 @@
   </url>
   <url>
     <loc>https://hikkosi-navi.com/blog/hikkoshi-nenkin.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -447,6 +447,12 @@
   <url>
     <loc>https://hikkosi-navi.com/blog/hikkoshi-hason.html</loc>
     <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://hikkosi-navi.com/blog/hikkoshi-shakai-hoken.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
