@@ -321,6 +321,12 @@ table tr:last-child td { border-bottom: none; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; background: var(--primary-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 28px 0; }
+.tool-cta-text { flex: 1 1 260px; }
+.tool-cta-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+.tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+.content .tool-cta a:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -377,6 +383,12 @@ table tr:last-child td { border-bottom: none; }
 
   <h3>引っ越し後に時間が空いてしまった場合</h3>
   <p>忙しくて挨拶が遅れてしまった場合は、「ご挨拶が遅くなりました」と一言添えて伺う方法があります。時間がたってしまった場合は、廊下やエレベーターで会ったときに自己紹介する形にする人もいます。</p>
+
+
+  <div class="tool-cta">
+    <div class="tool-cta-text"><strong>挨拶の準備も、ほかの手続きといっしょに</strong><span>引っ越し日を入れると、近所への挨拶品の準備から、転出届・転入届、ライフラインまで、やることを期限つきでリストにできます。無料・登録不要。</span></div>
+    <a href="/" data-cta="mid">やることリストを作る →</a>
+  </div>
 
   <h2 id="range">2. 挨拶する範囲</h2>
   <p>挨拶する範囲にも決まりはありません。住まいの種類ごとに、よく言われる範囲を目安として紹介します。</p>

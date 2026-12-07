@@ -322,6 +322,12 @@ p { margin-bottom: 16px; }
 .sim-status { font-size: 14px; background: var(--teal-light); border-radius: 8px; padding: 10px 14px; line-height: 1.7; }
 .sim-note { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
 @media (max-width: 480px) { .sim { padding: 18px 16px; } .sim-row { flex-direction: column; gap: 2px; } }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; background: var(--primary-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 28px 0; }
+.tool-cta-text { flex: 1 1 260px; }
+.tool-cta-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+.tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+.content .tool-cta a:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -456,6 +462,12 @@ p { margin-bottom: 16px; }
     </tr>
   </table>
   <p>このシミュレーターでは、「単身」を選ぶと単身、「2人家族」以上を選ぶと世帯として計算します。世帯で受け取るための条件（一緒に移住する家族の条件など）は自治体ごとに決まっているので、移住先の自治体で確認してください。人数・距離ごとの料金の一覧は「<a href="/blog/hikkoshi-hiyou-souba.html" style="color:var(--primary);">引っ越し費用の相場</a>」で紹介しています。</p>
+
+
+  <div class="tool-cta">
+    <div class="tool-cta-text"><strong>移住が決まったら、やることを期限つきで一覧に</strong><span>引っ越し日と、今の都道府県・引っ越し先を入れると、転出届・転入届、国民健康保険、ライフライン、郵便の転送など、やることを期限つきでリストにできます。無料・登録不要。</span></div>
+    <a href="/" data-cta="mid">やることリストを作る →</a>
+  </div>
 
   <h2 id="shienkin">2. 移住支援金のしくみ</h2>
   <p>移住支援金は、東京23区に住んでいた人や東京23区に通勤していた人が、東京圏の外（東京圏の条件不利地域を含む）に移住して、就業などの条件を満たした場合に、都道府県と市町村が支給するお金です。内閣府の案内では、主な条件は次のとおりです。</p>

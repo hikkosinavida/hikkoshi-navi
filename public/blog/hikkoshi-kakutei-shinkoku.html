@@ -301,6 +301,12 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; background: var(--primary-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 28px 0; }
+.tool-cta-text { flex: 1 1 260px; }
+.tool-cta-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+.tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+.content .tool-cta a:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -363,6 +369,12 @@ p { margin-bottom: 16px; }
   </table>
   <div class="tip">
     <strong>ポイント：</strong>事業所がある人などは、住所地の代わりに事業所の所在地などを納税地にできる特例もあります。自分のケースで迷うときは、国税庁のタックスアンサー「No.2029 確定申告書の提出先（納税地）」を見るか、税務署に相談しましょう。どの税務署が管轄かは、国税庁のWebサイトで住所から調べられます。
+  </div>
+
+
+  <div class="tool-cta">
+    <div class="tool-cta-text"><strong>引っ越しの手続きを、期限つきで一覧に</strong><span>引っ越し日を入れると、転出届・転入届、マイナンバーカードの住所変更、銀行の住所変更など、やることを期限つきでリストにできます。無料・登録不要。</span></div>
+    <a href="/" data-cta="mid">やることリストを作る →</a>
   </div>
 
   <h2 id="todokede">2. 税務署への住所変更の届出はいらない</h2>

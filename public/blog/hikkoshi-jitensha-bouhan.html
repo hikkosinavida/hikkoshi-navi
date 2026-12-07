@@ -301,6 +301,12 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; background: var(--primary-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 28px 0; }
+.tool-cta-text { flex: 1 1 260px; }
+.tool-cta-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+.tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+.content .tool-cta a:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -342,6 +348,12 @@ p { margin-bottom: 16px; }
   <h2 id="gimu">1. 防犯登録は法律で決められた義務</h2>
   <p>自転車の防犯登録は、「自転車の安全利用の促進及び自転車等の駐車対策の総合的推進に関する法律」の第12条第3項で、自転車を利用する人の義務とされています（千葉県警察の案内）。</p>
   <p>防犯登録のデータは、登録した都道府県で管理されています。大阪府防犯協会連合会は、盗難にあったときは登録したときの住所にしか連絡がいかないため、引っ越す前に抹消して、引っ越し先で新しく登録することをすすめています。滋賀県自転車防犯協会も、都道府県が違うと、盗難や職務質問のときに持ち主を確認するのに時間がかかることがあると案内しています。</p>
+
+
+  <div class="tool-cta">
+    <div class="tool-cta-text"><strong>防犯登録のほかの手続きも、期限つきで一覧に</strong><span>引っ越し日を入れると、転入届、マイナンバーカードの住所変更、運転免許証の住所変更など、やることを期限つきでリストにできます。無料・登録不要。</span></div>
+    <a href="/" data-cta="mid">やることリストを作る →</a>
+  </div>
 
   <h2 id="pattern">2. 引っ越したときの手続き（県内・県外）</h2>
   <table class="info-table">

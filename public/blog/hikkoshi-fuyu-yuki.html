@@ -298,6 +298,12 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.tool-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; background: var(--primary-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; margin: 28px 0; }
+.tool-cta-text { flex: 1 1 260px; }
+.tool-cta-text strong { display: block; font-size: 15px; color: var(--text); margin-bottom: 4px; }
+.tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
+.content .tool-cta a:hover { opacity: 0.9; }
 </style>
 </head>
 <body>
@@ -352,6 +358,12 @@ p { margin-bottom: 16px; }
   </div>
   <p>灯油は引っ越しの荷物として運んでもらえません。余った灯油の処分やストーブの灯油の抜き方は「<a href="/blog/hikkoshi-touyu-shobun.html" style="color:var(--primary);">引っ越しで余った灯油はどうする？</a>」で解説しています。</p>
   <p>電気・ガス・水道の手続きの流れは「<a href="/blog/hikkoshi-lifeline-tetsuzuki.html" style="color:var(--primary);">電気・ガス・水道の引っ越し手続き</a>」で解説しています。ガスの開栓には立ち会いが必要なことが多いので、早めに予約しておきましょう。年末に引っ越す場合の、役所の年末年始休みや住民税の注意点は「<a href="/blog/hikkoshi-nenmatsu-12gatsu.html" style="color:var(--primary);">年末・12月の引っ越しで気をつけること</a>」で解説しています。</p>
+
+
+  <div class="tool-cta">
+    <div class="tool-cta-text"><strong>冬の引っ越しの準備を、期限つきで一覧に</strong><span>引っ越し日を入れると、引っ越し業者の手配、電気・ガス・水道の停止と開始、転出届・転入届など、やることを期限つきでリストにできます。無料・登録不要。</span></div>
+    <a href="/" data-cta="mid">やることリストを作る →</a>
+  </div>
 
   <h2 id="cancel">2. 大雪で延期するときのキャンセル料のルール</h2>
   <p>ほとんどの引っ越し業者は、国土交通省が定めた「標準引越運送約款」をもとに契約します。約款では、キャンセルや延期の手数料について、次のように決められています。</p>
