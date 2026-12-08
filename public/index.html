@@ -900,6 +900,11 @@ footer a { display: inline-block; padding: 6px 4px; }
           <h3>電気・ガス・水道の手続き</h3>
           <p>停止と開始の申し込み、ガスの開栓の立ち会い。</p>
         </a>
+        <a href="/blog/hikkoshi-nhk.html" class="blog-card">
+          <span class="blog-tag">NHK</span>
+          <h3>引っ越しのNHKの手続きは？</h3>
+          <p>住所変更・新規契約・解約のどれか。学生免除も。</p>
+        </a>
         <a href="/blog/hikkoshi-hikari-kaisen.html" class="blog-card">
           <span class="blog-tag">ネット回線</span>
           <h3>引っ越し時のネット回線の手続き</h3>
@@ -1361,7 +1366,7 @@ function baseTasks() {
     { id:'card',      cat:'finance', name:'クレカの住所変更',             dl:dateOffset(m,14),  p:'mid',  detail:'各カード会社の会員ページなどから変更する。', guide:'/blog/hikkoshi-jusho-henko.html' },
     { id:'insurance', cat:'finance', name:'保険の住所変更',               dl:dateOffset(m,30),  p:'mid',  detail:'生命保険・損害保険・自動車保険など。Webや電話で手続きする。', guide:'/blog/hikkoshi-jusho-henko.html' },
     { id:'kaisha',    cat:'admin',   name:'勤め先に新しい住所を伝える（会社員など）', dl:dateOffset(m,7), p:'mid', detail:'勤め先の健康保険・厚生年金に入っている人は、新しい住所と引っ越した日を勤め先に伝える（厚生年金保険法施行規則第6条の2）。マイナンバーと基礎年金番号が結びついていれば、健康保険・年金の住所変更の届け出は原則いらない（日本年金機構）。健康保険組合に入っている人や、扶養している家族も引っ越す人は、手続きがいるか勤め先に確かめる。期限（1週間）は引越ナビの目安。', guide:'/blog/hikkoshi-shakai-hoken.html' },
-    { id:'nhk',       cat:'other',   name:'NHKの住所変更',               dl:dateOffset(m,14),  p:'mid',  detail:'Webで手続きできる。', link:'https://www.nhk.or.jp/css/', linkLabel:'NHK届出' },
+    { id:'nhk',       cat:'other',   name:'NHKの住所変更・契約の手続き',   dl:dateOffset(m,7),   p:'mid',  detail:'家族みんなで引っ越すなら「住所変更」（引っ越す前の月から手続きできる）。ひとり暮らし・単身赴任などで家を出るなら、新しい家で「新規契約」（学生は条件によって全額免除）。実家に戻るなど2つの世帯が1つになるなら、どちらかを「解約」。受信規約では「直ちに」届け出る。期限（1週間）は引越ナビの目安。', link:'https://www.nhk-cs.jp/contract-change/address-change/', linkLabel:'NHK受信料の窓口', guide:'/blog/hikkoshi-nhk.html' },
     { id:'ec',        cat:'other',   name:'Amazon等ECの住所変更',         dl:dateOffset(m,-3),  p:'low',  detail:'配送先の住所を変える。定期便がある場合は特に早めに。' },
     { id:'sub',       cat:'other',   name:'サブスクの住所確認',           dl:dateOffset(m,7),   p:'low',  detail:'食材の宅配など、物が届くサービスは住所の変更が必要。' },
     { id:'greet',     cat:'other',   name:'近隣への挨拶品準備',           dl:dateOffset(m,-3),  p:'low',  detail:'挨拶する範囲と手土産を決める（500〜1,000円程度の消耗品がよく言われる目安）。', guide:'/blog/hikkoshi-aisatsu-manner.html' },
@@ -2017,6 +2022,7 @@ function updateNotifBtn() {
   <a href="/blog/hikkoshi-shogaisha-techo.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">障害者手帳</a>
   <a href="/blog/hikkoshi-zairyu-card.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">在留カード</a>
   <a href="/blog/hikkoshi-lifeline-tetsuzuki.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">ライフライン</a>
+  <a href="/blog/hikkoshi-nhk.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">NHK</a>
   <a href="/blog/hikkoshi-taikyo-hiyou.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">退去費用</a>
   <a href="/blog/hikkoshi-hitorigurashi-junbi.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">一人暮らし</a>
   <br style="margin:8px 0;">
