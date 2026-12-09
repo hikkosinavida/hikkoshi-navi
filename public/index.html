@@ -435,6 +435,8 @@ body {
 .chip:active { transform: scale(0.96); }
 
 /* ── あてはまるもの ── */
+.preset-note { margin: 0 0 1.1rem; padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background: var(--primary-light); color: var(--text); font-size: 0.82rem; line-height: 1.6; }
+.preset-note[hidden] { display: none; }
 .opt-hint { font-size: 0.68rem; color: var(--text-muted); margin-left: 0.3rem; font-weight: 400; }
 .opt-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .opt-chip {
@@ -778,6 +780,7 @@ footer a { display: inline-block; padding: 6px 4px; }
       <p>引っ越し日を入れるだけ。<br>やること全部、自動でリスト化。<br><span style="font-size:0.85em;opacity:0.9;">引っ越したあとからでも使えます</span></p>
     </div>
     <div class="onboard-form">
+      <p class="preset-note" id="presetNote" hidden></p>
       <div class="form-group">
         <label for="inputDate">引っ越し日<span style="font-size:0.65rem;color:var(--text-muted);margin-left:0.3rem;">引っ越したあとの日付でもOK</span></label>
         <input type="date" id="inputDate">
@@ -1132,6 +1135,11 @@ footer a { display: inline-block; padding: 6px 4px; }
           <h3>初めての一人暮らし準備ガイド</h3>
           <p>必要な家具家電、生活費の目安（総務省の家計調査）。</p>
         </a>
+        <a href="/blog/hikkoshi-shinshakaijin.html" class="blog-card">
+          <span class="blog-tag">新社会人</span>
+          <h3>新社会人の引っ越しでやることは？</h3>
+          <p>転入届、親の扶養、国民年金、住民税はいつから。</p>
+        </a>
       </div>
       <h3 class="blog-cat">家族・ペット・季節・地域</h3>
       <div class="blog-grid">
@@ -1301,6 +1309,7 @@ const CAT_ORDER = ['housing','utility','admin','finance','other'];
 
 const OPTS = [
   { k:'rent',   label:'今の家は賃貸' },
+  { k:'shushoku', label:'就職して働きはじめる' },
   { k:'car',    label:'車がある' },
   { k:'bike',   label:'バイク・原付がある' },
   { k:'dog',    label:'犬を飼っている' },
@@ -1316,6 +1325,29 @@ const OPTS = [
   { k:'nanbyo', label:'難病・小児慢性の受給者証がある' },
   { k:'gaikoku', label:'外国籍の家族がいる' },
 ];
+const PRESETS = {
+  shinsha: { hh:'single', opts:{ rent:true, shushoku:true }, note:'新社会人の引っ越し向けに「一人暮らし」「今の家は賃貸」「就職して働きはじめる」を選んでおきました。ちがうところは変えてください。' }
+};
+let preset = '';
+function readPreset() {
+  const params = new URLSearchParams(location.search);
+  const p = params.get('p');
+  if (p === null) return '';
+  params.delete('p');
+  const q = params.toString();
+  history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+  return Object.prototype.hasOwnProperty.call(PRESETS, p) ? p : '';
+}
+function applyPreset(p) {
+  const pr = PRESETS[p];
+  preset = p;
+  document.getElementById('inputHousehold').value = pr.hh;
+  formOpts = Object.assign(defaultOpts(pr.hh), pr.opts);
+  renderFormOpts();
+  const n = document.getElementById('presetNote');
+  n.textContent = pr.note; n.hidden = false;
+  track('preset_open', { preset: p, has_list: 'no' });
+}
 function defaultOpts(hh) { return { rent:true, hoiku: hh === 'family', school: hh === 'family' }; }
 let formOpts = defaultOpts('single');
 
@@ -1371,9 +1403,17 @@ function baseTasks() {
     { id:'sub',       cat:'other',   name:'サブスクの住所確認',           dl:dateOffset(m,7),   p:'low',  detail:'食材の宅配など、物が届くサービスは住所の変更が必要。' },
     { id:'greet',     cat:'other',   name:'近隣への挨拶品準備',           dl:dateOffset(m,-3),  p:'low',  detail:'挨拶する範囲と手土産を決める（500〜1,000円程度の消耗品がよく言われる目安）。', guide:'/blog/hikkoshi-aisatsu-manner.html' },
   ];
-  if (cross) {
+  if (cross && !o.shushoku) {
     t.push({ id:'kokuho', cat:'admin', name:'国民健康保険の切替', dl:dateOffset(m,14), p:'high', detail:'前の市区町村で脱退、新しい市区町村で加入する（14日以内）。会社の健康保険に入っている人は不要。', guide:'/blog/hikkoshi-kokuho.html' });
+  }
+  if (cross) {
     t.push({ id:'nenkin', cat:'admin', name:'国民年金の住所変更', dl:dateOffset(m,14), p:'mid',  detail:'日本年金機構によると、マイナンバーと基礎年金番号が結びついていれば、原則として届出は不要。結びついているかは「ねんきんネット」などで確認できる。', guide:'/blog/hikkoshi-nenkin.html' });
+  }
+  if (o.shushoku) {
+    t.push({ id:'kokuho', cat:'admin', name:'国民健康保険をやめる届け出（自分で入っていた人だけ）', dl:dateOffset(m,14), p:'mid', detail:'自分で国民健康保険に入っていた人は、勤め先の健康保険に入ったら、14日以内に住んでいる市区町村へやめる届け出をする（厚生労働省）。親などの扶養に入っていた人はいらない。勤め先の保険に入る前に別の市区町村へ引っ越すときは、引っ越し先で入る届け出がいることもあるので、市区町村に確かめる。期限（引っ越しから2週間）は引越ナビの目安。', guide:'/blog/hikkoshi-kokuho.html' });
+    t.push({ id:'shu_fuyou', cat:'admin', name:'親の扶養から外れることを親に伝える', dl:dateOffset(m,7), p:'mid', detail:'親の健康保険の扶養に入っていた人は、自分が勤め先の健康保険に入ると、扶養から外れる。届け出（被扶養者（異動）届）は、親が親の勤め先を通して出す（日本年金機構）。就職したことと入社日を親に伝えて、親の勤め先に確かめてもらう。期限（1週間）は引越ナビの目安。', guide:'/blog/hikkoshi-shinshakaijin.html' });
+    t.push({ id:'shu_nenkin', cat:'admin', name:'国民年金の口座振替と追納を確かめる', dl:dateOffset(m,30), p:'low', detail:'勤め先で厚生年金に入れば、国民年金をやめる手続きは自分ではいらない。口座振替で払っていた人は、就職したあともいったん引き落とされることがあり、厚生年金と重なった分はあとで返ってくる。止めたいときは年金事務所に辞退申出書を出す（日本年金機構）。学生納付特例を受けていた期間は、10年以内なら追納できる。承認を受けた年度の翌年度から数えて3年度目からは加算額がつく（日本年金機構）。', link:'https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html', linkLabel:'追納制度（日本年金機構）', guide:'/blog/hikkoshi-shinshakaijin.html' });
+    t.push({ id:'shu_nhk', cat:'other', name:'NHKの学生免除が終わることを届け出る（受けていた人だけ）', dl:dateOffset(m,7), p:'mid', detail:'NHKの学生免除を受けていた人は、卒業などで免除の理由がなくなったら届け出る（NHK受信規約第10条第3項）。期限（1週間）は引越ナビの目安。', link:'https://www.nhk-cs.jp/contract/exemption/student-branch/gakusei-menjo/', linkLabel:'NHKの学生免除', guide:'/blog/hikkoshi-nhk.html' });
   }
   if (o.rent) {
     t.unshift({ id:'rental', cat:'housing', name:'賃貸の解約通知', dl:dateOffset(m,-30), p:'high', detail:'契約書で解約予告期間（国土交通省の標準契約書では30日前。1か月前・2か月前の契約もある）と連絡のしかたを確認し、管理会社・大家さんに連絡する。', guide:'/blog/hikkoshi-kaiyaku-tsuchi.html' });
@@ -1690,7 +1730,7 @@ function start() {
   const h = document.getElementById('inputHousehold').value;
   if (!md || !f || !t) { alert('すべて入力してください'); return; }
   S = { moveDate:md, from:f, to:t, toCity:c, hh:h, opts:Object.assign({}, formOpts), done:{}, dl:{}, custom:[], collapsed:{} };
-  track('list_create', { household: h, cross_pref: f !== t ? 'yes' : 'no', opts: OPTS.filter(op => formOpts[op.k]).map(op => op.k).join(',') });
+  track('list_create', { preset: preset || 'none', household: h, cross_pref: f !== t ? 'yes' : 'no', opts: OPTS.filter(op => formOpts[op.k]).map(op => op.k).join(',') });
   save(); showDash();
 }
 
@@ -1947,8 +1987,13 @@ function updateNotifBtn() {
     const fam = this.value === 'family';
     formOpts.hoiku = fam; formOpts.school = fam; renderFormOpts();
   });
+  const p = readPreset();
   if (loadShared() && S.moveDate) { showDash(); }
-  else if (load() && S.moveDate) showDash();
+  else if (load() && S.moveDate) {
+    showDash();
+    if (p) { track('preset_open', { preset: p, has_list: 'yes' }); document.getElementById('optsCard').open = true; showToast('作りかけのリストを開きました'); }
+  }
+  else if (p) applyPreset(p);
   updateNotifBtn();
 
   if ('serviceWorker' in navigator) {
@@ -2025,6 +2070,7 @@ function updateNotifBtn() {
   <a href="/blog/hikkoshi-nhk.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">NHK</a>
   <a href="/blog/hikkoshi-taikyo-hiyou.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">退去費用</a>
   <a href="/blog/hikkoshi-hitorigurashi-junbi.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">一人暮らし</a>
+  <a href="/blog/hikkoshi-shinshakaijin.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">新社会人</a>
   <br style="margin:8px 0;">
   <br style="margin:8px 0;">
   <a href="/blog/" style="color:var(--link-strong);text-decoration:none;margin:0 8px;font-size:13px;">記事一覧</a>
