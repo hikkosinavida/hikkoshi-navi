@@ -1135,6 +1135,11 @@ footer a { display: inline-block; padding: 6px 4px; }
           <h3>初めての一人暮らし準備ガイド</h3>
           <p>必要な家具家電、生活費の目安（総務省の家計調査）。</p>
         </a>
+        <a href="/blog/hikkoshi-daigakusei.html" class="blog-card">
+          <span class="blog-tag">大学生</span>
+          <h3>進学でひとり暮らしを始める学生の手続きは？</h3>
+          <p>親の扶養、国保の修学中の特例、NHKの学生免除。</p>
+        </a>
         <a href="/blog/hikkoshi-shinshakaijin.html" class="blog-card">
           <span class="blog-tag">新社会人</span>
           <h3>新社会人の引っ越しでやることは？</h3>
@@ -1310,6 +1315,7 @@ const CAT_ORDER = ['housing','utility','admin','finance','other'];
 const OPTS = [
   { k:'rent',   label:'今の家は賃貸' },
   { k:'shushoku', label:'就職して働きはじめる' },
+  { k:'shingaku', label:'進学で家を出る学生' },
   { k:'car',    label:'車がある' },
   { k:'bike',   label:'バイク・原付がある' },
   { k:'dog',    label:'犬を飼っている' },
@@ -1326,7 +1332,8 @@ const OPTS = [
   { k:'gaikoku', label:'外国籍の家族がいる' },
 ];
 const PRESETS = {
-  shinsha: { hh:'single', opts:{ rent:true, shushoku:true }, note:'新社会人の引っ越し向けに「一人暮らし」「今の家は賃貸」「就職して働きはじめる」を選んでおきました。ちがうところは変えてください。' }
+  shinsha: { hh:'single', opts:{ rent:true, shushoku:true }, note:'新社会人の引っ越し向けに「一人暮らし」「今の家は賃貸」「就職して働きはじめる」を選んでおきました。ちがうところは変えてください。' },
+  gakusei: { hh:'single', opts:{ rent:false, shingaku:true }, note:'進学のひとり暮らし向けに「一人暮らし」「進学で家を出る学生」を選んでおきました。今の家が賃貸なら「今の家は賃貸」も選んでください。' }
 };
 let preset = '';
 function readPreset() {
@@ -1403,11 +1410,17 @@ function baseTasks() {
     { id:'sub',       cat:'other',   name:'サブスクの住所確認',           dl:dateOffset(m,7),   p:'low',  detail:'食材の宅配など、物が届くサービスは住所の変更が必要。' },
     { id:'greet',     cat:'other',   name:'近隣への挨拶品準備',           dl:dateOffset(m,-3),  p:'low',  detail:'挨拶する範囲と手土産を決める（500〜1,000円程度の消耗品がよく言われる目安）。', guide:'/blog/hikkoshi-aisatsu-manner.html' },
   ];
-  if (cross && !o.shushoku) {
+  if (cross && !o.shushoku && !o.shingaku) {
     t.push({ id:'kokuho', cat:'admin', name:'国民健康保険の切替', dl:dateOffset(m,14), p:'high', detail:'前の市区町村で脱退、新しい市区町村で加入する（14日以内）。会社の健康保険に入っている人は不要。', guide:'/blog/hikkoshi-kokuho.html' });
   }
   if (cross) {
     t.push({ id:'nenkin', cat:'admin', name:'国民年金の住所変更', dl:dateOffset(m,14), p:'mid',  detail:'日本年金機構によると、マイナンバーと基礎年金番号が結びついていれば、原則として届出は不要。結びついているかは「ねんきんネット」などで確認できる。', guide:'/blog/hikkoshi-nenkin.html' });
+  }
+  if (o.shingaku) {
+    const ni = t.findIndex(x => x.id === 'nhk'); if (ni >= 0) t.splice(ni, 1);
+    t.push({ id:'gaku_oya', cat:'admin', name:'引っ越したことを親に伝える（親の健康保険の扶養）', dl:dateOffset(m,7), p:'mid', detail:'親の会社の健康保険の扶養に入っている学生は、別々に住んでも扶養のままでいられる（日本年金機構。収入などの条件あり）。扶養している家族の住所が変わったときは、親の勤め先を通して届け出ることがある（健康保険法施行規則第38条第2項）。親に新しい住所を伝えて、親の勤め先に確かめてもらう。期限（1週間）は引越ナビの目安。', guide:'/blog/hikkoshi-daigakusei.html' });
+    t.push({ id:'gaku_kokuho', cat:'admin', name:'修学中の特例の届け出（親が国民健康保険の家だけ）', dl:dateOffset(m,14), p:'mid', detail:'親が国民健康保険に入っている学生は、親の住む市区町村に届け出ると、住民票を移しても親の世帯の国民健康保険のままでいられる（国民健康保険法第116条）。在学証明書などがいる。必要な書類は市区町村によってちがう。期限（2週間）は引越ナビの目安。', guide:'/blog/hikkoshi-daigakusei.html' });
+    t.push({ id:'gaku_nhk', cat:'other', name:'NHKの契約と学生免除の申請（テレビなどを置く人）', dl:dateOffset(m,7), p:'mid', detail:'ひとり暮らしの家にテレビなどを置くなら、新しい家で受信契約をする。親と別に住む学生で、前の年の収入が一定以下・学生納付特例を受けている・親などの健康保険の被扶養者のどれかにあてはまれば、申請すると全額免除になる（NHK受信料免除基準）。まず新規契約、そのあと免除の申請。期限（1週間）は引越ナビの目安。', link:'https://www.nhk-cs.jp/contract/exemption/student-branch/gakusei-menjo/', linkLabel:'NHKの学生免除', guide:'/blog/hikkoshi-nhk.html' });
   }
   if (o.shushoku) {
     t.push({ id:'kokuho', cat:'admin', name:'国民健康保険をやめる届け出（自分で入っていた人だけ）', dl:dateOffset(m,14), p:'mid', detail:'自分で国民健康保険に入っていた人は、勤め先の健康保険に入ったら、14日以内に住んでいる市区町村へやめる届け出をする（厚生労働省）。親などの扶養に入っていた人はいらない。勤め先の保険に入る前に別の市区町村へ引っ越すときは、引っ越し先で入る届け出がいることもあるので、市区町村に確かめる。期限（引っ越しから2週間）は引越ナビの目安。', guide:'/blog/hikkoshi-kokuho.html' });
@@ -2070,6 +2083,7 @@ function updateNotifBtn() {
   <a href="/blog/hikkoshi-nhk.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">NHK</a>
   <a href="/blog/hikkoshi-taikyo-hiyou.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">退去費用</a>
   <a href="/blog/hikkoshi-hitorigurashi-junbi.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">一人暮らし</a>
+  <a href="/blog/hikkoshi-daigakusei.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">大学生</a>
   <a href="/blog/hikkoshi-shinshakaijin.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">新社会人</a>
   <br style="margin:8px 0;">
   <br style="margin:8px 0;">
