@@ -1135,6 +1135,11 @@ footer a { display: inline-block; padding: 6px 4px; }
           <h3>初めての一人暮らし準備ガイド</h3>
           <p>必要な家具家電、生活費の目安（総務省の家計調査）。</p>
         </a>
+        <a href="/blog/hikkoshi-tenkin.html" class="blog-card">
+          <span class="blog-tag">転勤</span>
+          <h3>転勤が決まったら、何をする？</h3>
+          <p>家族で行く・単身赴任、住宅ローン控除の届出書。</p>
+        </a>
         <a href="/blog/hikkoshi-daigakusei.html" class="blog-card">
           <span class="blog-tag">大学生</span>
           <h3>進学でひとり暮らしを始める学生の手続きは？</h3>
@@ -1333,7 +1338,8 @@ const OPTS = [
 ];
 const PRESETS = {
   shinsha: { hh:'single', opts:{ rent:true, shushoku:true }, note:'新社会人の引っ越し向けに「一人暮らし」「今の家は賃貸」「就職して働きはじめる」を選んでおきました。ちがうところは変えてください。' },
-  gakusei: { hh:'single', opts:{ rent:false, shingaku:true }, note:'進学のひとり暮らし向けに「一人暮らし」「進学で家を出る学生」を選んでおきました。今の家が賃貸なら「今の家は賃貸」も選んでください。' }
+  gakusei: { hh:'single', opts:{ rent:false, shingaku:true }, note:'進学のひとり暮らし向けに「一人暮らし」「進学で家を出る学生」を選んでおきました。今の家が賃貸なら「今の家は賃貸」も選んでください。' },
+  tenkin: { hh:'single', opts:{ rent:true }, note:'転勤の引っ越し向けに「今の家は賃貸」を選んでおきました。家族で行くなら「世帯」を変えてください。持ち家なら「今の家は賃貸」を外し、車を持っていくなら「車がある」も選んでください。' }
 };
 let preset = '';
 function readPreset() {
@@ -2083,6 +2089,7 @@ function updateNotifBtn() {
   <a href="/blog/hikkoshi-nhk.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">NHK</a>
   <a href="/blog/hikkoshi-taikyo-hiyou.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">退去費用</a>
   <a href="/blog/hikkoshi-hitorigurashi-junbi.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">一人暮らし</a>
+  <a href="/blog/hikkoshi-tenkin.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">転勤</a>
   <a href="/blog/hikkoshi-daigakusei.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">大学生</a>
   <a href="/blog/hikkoshi-shinshakaijin.html" style="color:var(--link-strong);text-decoration:none;margin:0 8px;">新社会人</a>
   <br style="margin:8px 0;">
