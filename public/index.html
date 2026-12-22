@@ -1396,7 +1396,9 @@ function dateOffset(base, days) {
   return d.toISOString().split('T')[0];
 }
 
-function todayStr() { return new Date().toISOString().split('T')[0]; }
+// 端末の時刻での日付（toISOStringは世界標準時なので、日本の朝9時前は前の日になる）
+function localYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function todayStr() { return localYmd(new Date()); }
 
 function baseTasks() {
   const m = S.moveDate;
@@ -2030,7 +2032,7 @@ function updateNotifBtn() {
     PREFS.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; sel.appendChild(o); });
   });
   const d = new Date(); d.setDate(d.getDate() + 30);
-  document.getElementById('inputDate').value = d.toISOString().split('T')[0];
+  document.getElementById('inputDate').value = localYmd(d);
   formOpts = defaultOpts(document.getElementById('inputHousehold').value);
   renderFormOpts();
   document.getElementById('inputHousehold').addEventListener('change', function() {
