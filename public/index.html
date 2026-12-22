@@ -565,6 +565,8 @@ body {
 .dl-overdue { color: var(--red); background: var(--red-light); }
 .dl-soon    { color: var(--amber); background: var(--amber-light); }
 .dl-ok      { color: var(--green); background: var(--green-light); }
+.before-note { font-size: 0.75rem; line-height: 1.7; color: var(--text-dim); margin: 0 0 0.6rem; }
+.before-btn { font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--text); background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.85rem; margin: 0 0 0.7rem; cursor: pointer; }
 
 .task-expand-btn {
   font-size: 0.72rem; color: var(--text-muted); cursor: pointer;
@@ -1519,6 +1521,13 @@ function allTasks() {
 
 function effDl(t) { return S.dl[t.id] || t.dl; }
 
+// 引っ越し日を過ぎたら、引っ越し前の手続きは「超過」にせず下にまとめる（自分で先の日付に変えたものはふつうに出す）
+function isAfterMove() { return !!S.moveDate && daysBetween(todayStr(), S.moveDate) < 0; }
+function isBefore(t) {
+  if (!isAfterMove() || !t.dl || S.custom.some(c => c.id === t.id)) return false;
+  return daysBetween(t.dl, S.moveDate) > 0 && daysBetween(todayStr(), effDl(t)) < 0;
+}
+
 /* ── Render ── */
 function render() {
   const tasks = allTasks();
@@ -1526,7 +1535,7 @@ function render() {
   const dLeft = daysBetween(today, S.moveDate);
 
   // Move banner
-  const urgent = dLeft <= 7;
+  const urgent = dLeft >= 0 && dLeft <= 7;
   document.getElementById('moveBanner').innerHTML = `
     <div class="countdown ${urgent ? 'urgent' : ''}">
       <div class="num">${dLeft < 0 ? Math.abs(dLeft) : dLeft}</div>
@@ -1548,7 +1557,8 @@ function render() {
 
   // Progress
   const done = tasks.filter(t => S.done[t.id]).length;
-  const total = tasks.length;
+  const beforeLeft = tasks.filter(t => isBefore(t) && !S.done[t.id]).length;
+  const total = tasks.length - beforeLeft;
   const pct = total ? Math.round(done / total * 100) : 0;
   document.getElementById('progressCard').innerHTML = `
     <div class="progress-top">
@@ -1572,16 +1582,16 @@ function render() {
 
   // Completion
   const ca = document.getElementById('complete-area');
-  if (pct === 100 && total > 0) {
+  if (pct === 100 && total > 0 && !beforeLeft) {
     ca.innerHTML = `<div class="complete-banner"><div class="cb-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></div><h3>すべて完了！</h3><p>お疲れ様でした。素敵な新生活を！</p></div>`;
   } else { ca.innerHTML = ''; }
 
   // Filters
-  const overdue = tasks.filter(t => !S.done[t.id] && daysBetween(today, effDl(t)) < 0).length;
+  const overdue = tasks.filter(t => !S.done[t.id] && !isBefore(t) && daysBetween(today, effDl(t)) < 0).length;
   const soon = tasks.filter(t => !S.done[t.id] && daysBetween(today, effDl(t)) >= 0 && daysBetween(today, effDl(t)) <= 7).length;
   const filters = [
-    { key:'all', label:`すべて (${total})` },
-    { key:'todo', label:`未完了 (${total - done})` },
+    { key:'all', label:`すべて (${tasks.length})` },
+    { key:'todo', label:`未完了 (${tasks.length - done})` },
     { key:'urgent', label:`期限間近 (${soon + overdue})` },
     { key:'done', label:`完了 (${done})` },
   ];
@@ -1599,15 +1609,18 @@ function render() {
   const area = document.getElementById('taskArea');
   area.innerHTML = '';
 
-  CAT_ORDER.forEach(ck => {
-    let ct = tasks.filter(t => t.cat === ck);
+  const groups = CAT_ORDER.map(ck => ({ ck, color: CAT[ck].color, label: CAT[ck].label, items: tasks.filter(t => t.cat === ck && !isBefore(t)) }));
+  groups.push({ ck: 'before', color: 'var(--text-muted)', label: '引っ越しの前にやること', items: tasks.filter(isBefore) });
+  groups.forEach(g => {
+    const ck = g.ck;
+    let ct = g.items;
     if (filter === 'todo') ct = ct.filter(t => !S.done[t.id]);
     if (filter === 'done') ct = ct.filter(t => S.done[t.id]);
-    if (filter === 'urgent') ct = ct.filter(t => !S.done[t.id] && daysBetween(today, effDl(t)) <= 7);
+    if (filter === 'urgent') ct = ct.filter(t => !S.done[t.id] && ck !== 'before' && daysBetween(today, effDl(t)) <= 7);
     if (!ct.length) return;
 
     const catDone = ct.filter(t => S.done[t.id]).length;
-    const isCollapsed = !!S.collapsed[ck];
+    const isCollapsed = ck === 'before' ? S.collapsed.before !== false : !!S.collapsed[ck];
 
     const sec = document.createElement('div');
     sec.className = 'task-section';
@@ -1615,13 +1628,24 @@ function render() {
     const bar = document.createElement('div');
     bar.className = 'cat-bar' + (isCollapsed ? ' collapsed' : '');
     bar.innerHTML = `
-      <div class="cat-dot" style="background:${CAT[ck].color}"></div>
-      <h2>${CAT[ck].label}</h2>
+      <div class="cat-dot" style="background:${g.color}"></div>
+      <h2>${g.label}</h2>
       <span class="cat-badge">${catDone}/${ct.length}</span>
       <span class="cat-chevron">▼</span>
     `;
-    bar.onclick = () => { S.collapsed[ck] = !S.collapsed[ck]; save(); render(); };
+    bar.onclick = () => { S.collapsed[ck] = !isCollapsed; save(); render(); };
     sec.appendChild(bar);
+
+    if (ck === 'before' && filter !== 'done' && beforeLeft) {
+      const note = document.createElement('p');
+      note.className = 'before-note';
+      note.textContent = `チェックがついていないものが${beforeLeft}件あります。まだのものがあれば、開いて早めに手続きしてください。転出届は、引っ越したあとでも出せます。`;
+      sec.appendChild(note);
+      const all = document.createElement('button');
+      all.type = 'button'; all.className = 'before-btn'; all.textContent = 'ぜんぶ終わっているので、まとめて完了にする';
+      all.onclick = () => { tasks.filter(isBefore).forEach(t => { S.done[t.id] = true; }); track('before_done_all'); save(); render(); showToast('引っ越しの前にやることを完了にしました'); };
+      sec.appendChild(all);
+    }
 
     const list = document.createElement('div');
     list.className = 'task-items' + (isCollapsed ? ' collapsed' : '');
@@ -1633,7 +1657,9 @@ function render() {
 
       let badge = '';
       if (!isDone) {
-        if (diff < 0) badge = `<span class="dl-badge dl-overdue">${Math.abs(diff)}日超過</span>`;
+        if (ck === 'before') badge = '';
+        else if (diff < 0 && isAfterMove() && t.p !== 'high' && !S.dl[t.id] && !S.custom.some(c => c.id === t.id)) badge = `<span class="dl-badge dl-soon">まだなら早めに</span>`;
+        else if (diff < 0) badge = `<span class="dl-badge dl-overdue">${Math.abs(diff)}日超過</span>`;
         else if (diff === 0) badge = `<span class="dl-badge dl-overdue">今日</span>`;
         else if (diff <= 7) badge = `<span class="dl-badge dl-soon">あと${diff}日</span>`;
         else badge = `<span class="dl-badge dl-ok">あと${diff}日</span>`;
