@@ -307,6 +307,13 @@ p { margin-bottom: 16px; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -481,8 +488,19 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、国民健康保険法（第7条・第8条・第9条）、厚生労働省（マイナンバーカードの健康保険証利用）、神戸市（引越しに伴う国民健康保険の手続き）、札幌市（国民健康保険のよくある質問）の公式情報をもとに、2026年10月時点の情報で作成しています。手続きの方法・必要なもの・保険料は市区町村によって違うため、お住まいの市区町村の公式情報をご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/333AC0000000192" target="_blank" rel="noopener">国民健康保険法（第7条・第8条・第9条）</a></li>
+      <li><span class="src">厚生労働省：</span><a href="https://www.mhlw.go.jp/stf/newpage_08277.html" target="_blank" rel="noopener">マイナンバーカードの健康保険証利用（マイナ保険証）について</a></li>
+      <li><span class="src">神戸市：</span><a href="https://www.city.kobe.lg.jp/a52670/kurashi/support/insurance/hikkoshi-kokuho.html" target="_blank" rel="noopener">引越しに伴う国民健康保険の手続き</a></li>
+      <li><span class="src">札幌市：</span><a href="https://www.city.sapporo.jp/s042/6905.html" target="_blank" rel="noopener">国民健康保険（よくある質問と回答Q7）</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。手続きの方法・必要なもの・保険料は市区町村によって違うため、お住まいの市区町村の公式情報をご確認ください。
   </p>
 </main>
 

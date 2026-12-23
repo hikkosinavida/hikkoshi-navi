@@ -307,6 +307,13 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -488,8 +495,21 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、大阪市（証明書請求に関するQ&amp;A）、神戸市（年の途中で市外の住所に変わったときの所得証明書・課税証明書）、京都市（所得・課税証明書の郵便請求）、板橋区（課税・納税証明書のコンビニ交付）、江戸川区（税証明書）、秋田市（所得・課税証明書のよくある質問）の公式情報をもとに、2026年10月時点の情報で作成しています。請求の方法・手数料・発行開始日は市区町村によって違うため、証明書の年度の1月1日に住んでいた市区町村の案内をご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">大阪市：</span><a href="https://www.city.osaka.lg.jp/zaisei/page/0000071330.html" target="_blank" rel="noopener">よくあるお問い合わせ（証明書請求に関するQ&amp;A）</a></li>
+      <li><span class="src">神戸市：</span><a href="https://faq.city.kobe.lg.jp/faq/show/3527?site_domain=default" target="_blank" rel="noopener">年の途中で市外の住所に変わったときの所得証明書・課税証明書</a></li>
+      <li><span class="src">京都市：</span><a href="https://www.city.kyoto.lg.jp/gyozai/page/0000189847.html" target="_blank" rel="noopener">所得・課税証明書の郵便請求について</a></li>
+      <li><span class="src">板橋区：</span><a href="https://www.city.itabashi.tokyo.jp/tetsuduki/koseki/koufu/1001664.html" target="_blank" rel="noopener">コンビニ交付での課税（非課税）・納税証明書の取得</a></li>
+      <li><span class="src">江戸川区：</span><a href="https://www.city.edogawa.tokyo.jp/e014/kurashi/todoke/zei/syoumei.html" target="_blank" rel="noopener">コンビニエンスストアで住民税の課税・納税証明書をとるには</a></li>
+      <li><span class="src">秋田市：</span><a href="https://www.city.akita.lg.jp/faq/todokede-shomei/1017080/1017084/1017098.html" target="_blank" rel="noopener">転出したあとのコンビニ交付（よくある質問）</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。請求の方法・手数料・発行開始日は市区町村によって違うため、証明書の年度の1月1日に住んでいた市区町村の案内をご確認ください。
   </p>
 </main>
 
