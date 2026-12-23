@@ -352,6 +352,13 @@ p { margin-bottom: 16px; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -580,8 +587,23 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、東京電力エナジーパートナー（引越しのお手続き）、東京ガス（ガス・電気の開始や停止のお手続き）、東京都水道局（使用開始・中止について）、日本ガス協会（ガス機器は、供給するガスの種類と合うものを）、NTT東日本（電話のお引越し）、NHK受信料の窓口（引越しのお手続き）の公式情報をもとに、2026年10月時点の情報で作成しています。期限や手続きの方法は会社・地域によって違うため、契約している会社の案内をご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">東京電力エナジーパートナー：</span><a href="https://www.tepco.co.jp/ep/private/moving/index-j.html" target="_blank" rel="noopener">引越しのお手続き</a></li>
+      <li><span class="src">東京ガス：</span><a href="https://home.tokyo-gas.co.jp/gas_power/procedure/moving/index.html" target="_blank" rel="noopener">ガス・電気の開始や停止のお手続き</a></li>
+      <li><span class="src">東京都水道局：</span><a href="https://www.waterworks.metro.tokyo.lg.jp/tetsuduki/shiyou" target="_blank" rel="noopener">手続きに際して</a></li>
+      <li><span class="src">東京都水道局：</span><a href="https://www.waterworks.metro.tokyo.lg.jp/faq/qa-4" target="_blank" rel="noopener">使用開始・中止について（よくある質問）</a></li>
+      <li><span class="src">日本ガス協会：</span><a href="https://www.gas.or.jp/anzen/kisochishiki/" target="_blank" rel="noopener">ガス機器は、供給するガスの種類と合うものを</a></li>
+      <li><span class="src">NTT東日本：</span><a href="https://faq.ntt-east.co.jp/kb/article/%E7%A7%BB%E8%BB%A2%E9%9B%BB%E8%A9%B1%E3%81%AE%E3%81%8A%E5%BC%95%E8%B6%8A%E3%81%97%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%81%E5%BC%95%E8%B6%8A%E3%81%97%E3%81%AB%E4%BC%B4%E3%81%84%E9%9B%BB%E8%A9%B1%E5%9B%9E%E7%B7%9A%E3%82%82%E8%BB%A2%E5%B1%85%E5%85%88%E3%81%B8%E7%A7%BB%E8%A8%AD%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%A8%E3%81%AA%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8C%E3%80%81%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%E3%82%92%E5%A4%89%E6%9B%B4%E3%81%97%E3%81%9F%E3%81%8F%E3%81%82%E3%82%8A%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7%E3%81%8C%E5%A4%89%E6%9B%B4%E3%81%A8%E3%81%AA%E3%82%8B%E3%81%8B%E3%82%92%E8%AA%BF%E3%81%B9%E3%82%8B%E6%96%B9%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E6%95%99%E3%81%88%E3%81%A6%E4%B8%8B%E3%81%95%E3%81%84%E3%80%82/" target="_blank" rel="noopener">引越し先でも今の電話番号を使えるかの確認方法</a></li>
+      <li><span class="src">NTT東日本：</span><a href="https://faq.ntt-east.co.jp/kb/article/%E7%A7%BB%E8%BB%A2%E9%9B%BB%E8%A9%B1%E3%81%AE%E3%81%8A%E5%BC%95%E8%B6%8A%E3%81%97%E3%82%92%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88%E3%80%81%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E6%89%8B%E7%B6%9A%E3%81%8D%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A7%E3%81%99%E3%81%8B%EF%BC%9F/" target="_blank" rel="noopener">電話のお引越しに必要な手続き</a></li>
+      <li><span class="src">NHK受信料の窓口：</span><a href="https://www.nhk-cs.jp/contract-change/address-change/" target="_blank" rel="noopener">引越しのお手続き</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。期限や手続きの方法は会社・地域によって違うため、契約している会社の案内をご確認ください。
   </p>
 </main>
 

@@ -302,6 +302,13 @@ p { margin-bottom: 16px; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -579,7 +586,16 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">日本郵便：</span><a href="https://www.post.japanpost.jp/service/receive/relocation/" target="_blank" rel="noopener">転居・転送サービス</a></li>
+      <li><span class="src">日本郵便：</span><a href="https://www.post.japanpost.jp/question/relocation/" target="_blank" rel="noopener">転居・引越し・不在のQ&amp;A</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
     ※ 本記事は日本郵便の公式サイト（転居・転送サービス、よくあるご質問）の情報をもとに作成し、2026年11月に内容を確認しています。最新の内容は日本郵便の公式サイトでご確認ください。
   </p>
 </main>

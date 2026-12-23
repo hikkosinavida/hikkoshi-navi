@@ -310,6 +310,13 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -539,8 +546,31 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、身体障害者福祉法施行令（第9条）、精神保健及び精神障害者福祉に関する法律施行令（第7条）、障害者の日常生活及び社会生活を総合的に支援するための法律（第19条・第57条）、横浜市（身体障害者手帳を持っていますが、引越すときの手続を教えてください）、岡山市（よくある質問）、東京都港区（よくある質問：身体障害者手帳・愛の手帳）、神戸市（身体障害者手帳関係の手続き）、東京都杉並区（愛の手帳の届け出内容に変更があったとき）、広島市（療育手帳の各種手続き）、島根県（知的障がい者福祉の申請手続き）、福井県（療育手帳の交付や利用について）、福井市（障がい者手帳について）、福井県越前市（療育手帳の交付）、千葉県船橋市（他の市町村で受給していた手当）、北九州市（自立支援医療（精神通院医療）のその他の手続き）の公式情報をもとに、2026年11月時点の情報で作成しています。手続きや持ち物は都道府県・市区町村によって違うため、お住まいの自治体と引っ越し先の自治体の案内をご確認ください。段取りの時期は引越ナビの目安です。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/325CO0000000078" target="_blank" rel="noopener">身体障害者福祉法施行令（第9条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/325CO0000000155" target="_blank" rel="noopener">精神保健及び精神障害者福祉に関する法律施行令（第7条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/417AC0000000123" target="_blank" rel="noopener">障害者の日常生活及び社会生活を総合的に支援するための法律（第19条・第57条）</a></li>
+      <li><span class="src">横浜市：</span><a href="https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/shogai-kosei/20211018140027294.html" target="_blank" rel="noopener">身体障害者手帳を持っている人が引っ越すとき</a></li>
+      <li><span class="src">岡山市：</span><a href="https://www.city.okayama.jp/faq/faq_detail.php?frmId=221" target="_blank" rel="noopener">身体障害者手帳・療育手帳の住所変更（よくある質問）</a></li>
+      <li><span class="src">東京都港区：</span><a href="https://www.city.minato.tokyo.jp/shougaifukushi/kuse/kocho/faq/fukushi/111.html" target="_blank" rel="noopener">身体障害者手帳（港区に転入する場合）</a></li>
+      <li><span class="src">東京都港区：</span><a href="https://www.city.minato.tokyo.jp/syougaikyufu/faq/100.html" target="_blank" rel="noopener">愛の手帳（他府県へ引っ越した場合）</a></li>
+      <li><span class="src">神戸市：</span><a href="https://www.city.kobe.lg.jp/a70026/kenko/handicap/zaitakufukushi/kouhu/certificate20190313/20220308_4.html" target="_blank" rel="noopener">身体障害者手帳関係の手続き</a></li>
+      <li><span class="src">東京都杉並区：</span><a href="https://www.city.suginami.tokyo.jp/s036/8316.html" target="_blank" rel="noopener">愛の手帳の届け出内容に変更があったとき</a></li>
+      <li><span class="src">広島市：</span><a href="https://www.city.hiroshima.lg.jp/faq/fukushi/1001584/1028096/1011005.html" target="_blank" rel="noopener">療育手帳の各種手続き</a></li>
+      <li><span class="src">島根県：</span><a href="https://www.pref.shimane.lg.jp/medical/fukushi/syougai/chiteki_shougaisha/sinnsei.html" target="_blank" rel="noopener">知的障がい者福祉の申請手続き</a></li>
+      <li><span class="src">福井県：</span><a href="https://www.pref.fukui.lg.jp/doc/soudansyo/chikousou/ryouikutetyou.html" target="_blank" rel="noopener">療育手帳の交付や利用について</a></li>
+      <li><span class="src">福井市：</span><a href="https://www.city.fukui.lg.jp/fukusi/sfukusi/tecyou/tecyou.html" target="_blank" rel="noopener">障がい者手帳について</a></li>
+      <li><span class="src">福井県越前市：</span><a href="https://www.city.echizen.lg.jp/office/050/010/ryoiku-koufu.html" target="_blank" rel="noopener">療育手帳の交付</a></li>
+      <li><span class="src">千葉県船橋市：</span><a href="https://www.city.funabashi.lg.jp/faq/kenkou/shougaisha/004/p010795.html" target="_blank" rel="noopener">他の市町村で受給していた手当</a></li>
+      <li><span class="src">北九州市：</span><a href="https://www.city.kitakyushu.lg.jp/contents/321_00041.html" target="_blank" rel="noopener">自立支援医療（精神通院医療）のその他の手続き</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年11月時点の情報で作成しています。手続きや持ち物は都道府県・市区町村によって違うため、お住まいの自治体と引っ越し先の自治体の案内をご確認ください。段取りの時期は引越ナビの目安です。
   </p>
 </main>
 

@@ -307,6 +307,13 @@ p { margin-bottom: 16px; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -483,8 +490,23 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、総務省（個人住民税）、金沢市・新潟市・福井市・川西市・守山市・茅野市（住民税のよくある質問）、大垣市（市・県民税の納税方法）の公式情報をもとに、2026年10月時点の情報で作成しています。納期や手続きは市区町村によって違うため、お住まいの市区町村の公式情報をご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">総務省：</span><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html" target="_blank" rel="noopener">個人住民税</a></li>
+      <li><span class="src">金沢市：</span><a href="https://www4.city.kanazawa.lg.jp/soshikikarasagasu/shiminzeika/yokuarushitsumon/1/2504.html" target="_blank" rel="noopener">年の途中で引っ越したときの納め先</a></li>
+      <li><span class="src">新潟市：</span><a href="https://www.4894.call.city.niigata.jp/Faq/A0137010" target="_blank" rel="noopener">年の途中で引っ越したときの納め先</a></li>
+      <li><span class="src">福井市：</span><a href="https://www.city.fukui.lg.jp/faq/zei/kojin/qakozin11.html" target="_blank" rel="noopener">年の途中で引っ越したときの納め先</a></li>
+      <li><span class="src">川西市：</span><a href="https://www.city.kawanishi.hyogo.jp/faq/1004603/1004604/1004618.html" target="_blank" rel="noopener">年度の途中でほかの市に引っ越したときの手続き</a></li>
+      <li><span class="src">守山市：</span><a href="https://www.city.moriyama.lg.jp/faq/kurashitetsuzuki/1005743/1007240.html" target="_blank" rel="noopener">住民登録をしていないのに課税される理由</a></li>
+      <li><span class="src">茅野市：</span><a href="https://www.city.chino.lg.jp/soshiki/zeimu/972.html" target="_blank" rel="noopener">住民票を移さず茅野市に住んでいる場合</a></li>
+      <li><span class="src">大垣市：</span><a href="https://www.city.ogaki.lg.jp/0000002852.html" target="_blank" rel="noopener">市・県民税の納税方法について</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。納期や手続きは市区町村によって違うため、お住まいの市区町村の公式情報をご確認ください。
   </p>
 </main>
 

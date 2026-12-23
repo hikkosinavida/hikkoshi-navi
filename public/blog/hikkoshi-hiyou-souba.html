@@ -353,6 +353,13 @@ table td:last-child, table th:last-child {
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -686,7 +693,17 @@ table td:last-child, table th:last-child {
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月23日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">SUUMO引越し：</span><a href="https://hikkoshi.suumo.jp/oyakudachi/8635.html" target="_blank" rel="noopener">引越し見積もり費用の相場（2025年9月時点の口コミデータ）</a></li>
+      <li><span class="src">国土交通省：</span><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000349.html" target="_blank" rel="noopener">引越時期の分散に御協力をお願いします！（2026年1月28日）</a></li>
+      <li><span class="src">引越し侍：</span>提携業者数（公式サイトの表示）</li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
     ※ 本記事の料金は、SUUMO引越し見積もり「引越し見積もり費用の相場はいくら？」（2025年9月時点の口コミデータより算出、2026年7月7日更新）の平均値です。3月の引っ越し件数は国土交通省の報道発表、引越し侍の提携業者数は同社公式サイトの表示（2026年10月時点）によります。実際の費用は荷物量・条件によって異なるため、正確な金額は各引っ越し業者の見積もりで確認してください。
   </p>
 </main>
