@@ -310,6 +310,13 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -444,7 +451,7 @@ p { margin-bottom: 16px; }
   <p>引っ越したときに住民税をどこに払うかは、「<a href="/blog/hikkoshi-juminzei.html" style="color:var(--primary);">引っ越したら住民税はどうなる？</a>」で解説しています。</p>
 
   <h2 id="nhk">8. NHKの学生免除を受けていた人</h2>
-  <p>ひとり暮らしの学生で、NHKの受信料の<strong>学生免除</strong>を受けていた人は、卒業などで免除の理由がなくなったら、NHKに届け出ます（放送受信規約第10条第3項）。就職のために引っ越す人は、引っ越しにともなうNHKの手続きもあわせて確かめましょう。</p>
+  <p>ひとり暮らしの学生で、NHKの受信料の<strong>学生免除</strong>を受けていた人は、卒業などで免除の理由がなくなったら、NHKに届け出ます（受信規約第10条第3項）。就職のために引っ越す人は、引っ越しにともなうNHKの手続きもあわせて確かめましょう。</p>
   <p>引っ越しのときのNHKの手続き（住所変更・新規契約・解約のどれになるか）は、「<a href="/blog/hikkoshi-nhk.html" style="color:var(--primary);">引っ越しのNHKの手続き</a>」で解説しています。</p>
 
   <h2 id="hiyou">9. 引っ越し費用を会社が出してくれたら</h2>
@@ -514,8 +521,26 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、住民基本台帳法（第22条・第24条）、地方税法（第321条の5）、所得税法（第9条第1項第4号）、日本放送協会放送受信規約（2025年10月1日施行。第10条）の条文と、日本年金機構（就職したときの手続き、被扶養者に異動があったときの手続き、国民年金保険料の追納制度、口座振替に関するよくある質問）、厚生労働省（国民健康保険の加入・脱退について）、総務省（個人住民税）、板橋区（厚生年金に入ったとき、就職したとき）の公式情報をもとに、2026年12月時点の情報で作成しています。制度は変わることがあるため、最新の情報は各機関の案内をご確認ください。「引越ナビの目安」と書いたところは、公式の決まりではなく引越ナビとしての目安です。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月25日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/342AC0000000081" target="_blank" rel="noopener">住民基本台帳法（第22条・第24条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/325AC0000000226" target="_blank" rel="noopener">地方税法（第321条の5）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/340AC0000000033" target="_blank" rel="noopener">所得税法（第9条第1項第4号）</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html" target="_blank" rel="noopener">就職したときの手続き</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html" target="_blank" rel="noopener">家族を被扶養者にするとき、被扶養者に異動があったときの手続き</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html" target="_blank" rel="noopener">国民年金保険料の追納制度</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/kozafurikae/20190401.html" target="_blank" rel="noopener">就職したときの口座振替の停止（よくある質問）</a></li>
+      <li><span class="src">厚生労働省：</span><a href="https://www.mhlw.go.jp/stf/newpage_21539.html" target="_blank" rel="noopener">国民健康保険の加入資格</a></li>
+      <li><span class="src">総務省：</span><a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html" target="_blank" rel="noopener">個人住民税</a></li>
+      <li><span class="src">東京都板橋区：</span><a href="https://www.city.itabashi.tokyo.jp/kenko/kokuho/nenkin/kanyu/1003179.html" target="_blank" rel="noopener">厚生年金に入ったとき、就職したとき</a></li>
+      <li><span class="src">NHK受信料の窓口：</span><a href="https://www.nhk-cs.jp/regulations/jushin-kiyaku/" target="_blank" rel="noopener">日本放送協会受信規約（第10条）</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年12月時点の情報で作成しています。制度は変わることがあるため、最新の情報は各機関の案内をご確認ください。「引越ナビの目安」と書いたところは、公式の決まりではなく引越ナビとしての目安です。
   </p>
 </main>
 

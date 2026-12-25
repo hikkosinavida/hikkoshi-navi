@@ -307,6 +307,13 @@ p { margin-bottom: 16px; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -522,8 +529,20 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、道路交通法（第94条・第121条）、警察庁（マイナンバーカードと運転免許証の一体化に関するQ&amp;A、住所変更ワンストップサービス等）、警視庁（記載事項変更）の公式情報をもとに、2026年10月時点の情報で作成しています。手続きの場所・受付時間・必要なものは都道府県警察によって違うため、お住まいの都道府県警察のWebサイトで最新情報をご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月25日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/335AC0000000105" target="_blank" rel="noopener">道路交通法（第94条・第121条）</a></li>
+      <li><span class="src">警察庁：</span><a href="https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html" target="_blank" rel="noopener">マイナンバーカードと運転免許証の一体化</a></li>
+      <li><span class="src">警察庁：</span><a href="https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf" target="_blank" rel="noopener">一体化に関するQ&amp;A（PDF）</a></li>
+      <li><span class="src">警察庁：</span><a href="https://www.npa.go.jp/bureau/traffic/onestop.pdf" target="_blank" rel="noopener">住所変更ワンストップサービス等（PDF）</a></li>
+      <li><span class="src">警視庁：</span><a href="https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html" target="_blank" rel="noopener">記載事項変更（住所、氏名、本籍の変更）</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。手続きの場所・受付時間・必要なものは都道府県警察によって違うため、お住まいの都道府県警察のWebサイトで最新情報をご確認ください。
   </p>
 </main>
 

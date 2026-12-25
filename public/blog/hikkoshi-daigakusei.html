@@ -310,6 +310,13 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -540,8 +547,28 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、住民基本台帳法（第22条・第24条）、国民健康保険法（第116条）、健康保険法施行規則（第38条）の条文と、日本年金機構（被扶養者にするとき・異動があったときの手続き、国民年金保険料の学生納付特例制度）、こども家庭庁（児童手当制度のご案内）、日本放送協会受信料免除基準、NHK受信料の窓口（学生免除）、総務省、柏市・世田谷区・江東区・名古屋市・文京区（国民健康保険の修学中の特例）の公式情報をもとに、2026年12月時点の情報で作成しています。制度や必要な書類は変わることがあり、市区町村によってちがうため、最新の情報は各機関の案内をご確認ください。「引越ナビの目安」と書いたところは、公式の決まりではなく引越ナビとしての目安です。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月25日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/342AC0000000081" target="_blank" rel="noopener">住民基本台帳法（第22条・第24条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/333AC0000000192" target="_blank" rel="noopener">国民健康保険法（第116条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/215M10000008036" target="_blank" rel="noopener">健康保険法施行規則（第38条）</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html" target="_blank" rel="noopener">家族を被扶養者にするとき、被扶養者に異動があったときの手続き</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html" target="_blank" rel="noopener">国民年金保険料の学生納付特例制度</a></li>
+      <li><span class="src">こども家庭庁：</span><a href="https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai" target="_blank" rel="noopener">児童手当制度のご案内</a></li>
+      <li><span class="src">NHK受信料の窓口：</span><a href="https://www.nhk-cs.jp/regulations/menjo-kijun/" target="_blank" rel="noopener">日本放送協会受信料免除基準</a></li>
+      <li><span class="src">NHK受信料の窓口：</span><a href="https://www.nhk-cs.jp/contract/exemption/student-branch/gakusei-menjo/" target="_blank" rel="noopener">一人暮らしの学生の学生免除</a></li>
+      <li><span class="src">柏市：</span><a href="https://www.city.kashiwa.lg.jp/hokennenkin/hokennenkin/kokuho/todokede/marugaku.html" target="_blank" rel="noopener">修学のために市外に転出するかたの手続き（マル学）</a></li>
+      <li><span class="src">東京都世田谷区：</span><a href="https://www.city.setagaya.lg.jp/02060/292.html" target="_blank" rel="noopener">修学や施設入所のため転出された方の手続き</a></li>
+      <li><span class="src">東京都江東区：</span><a href="https://www.city.koto.lg.jp/250102/fukushi/kokumin/kanyu/5161.html" target="_blank" rel="noopener">就学や施設入所のために転出された方へ</a></li>
+      <li><span class="src">名古屋市：</span><a href="https://www.city.nagoya.jp/kurashi/hoken/1011736/1011815/1048191.html" target="_blank" rel="noopener">国民健康保険の被保険者住所地特例届（修学）</a></li>
+      <li><span class="src">東京都文京区：</span><a href="https://www.city.bunkyo.lg.jp/tetsuzuki/kokuho/hihoken/hihoken-syugakusya.html" target="_blank" rel="noopener">修学のため文京区外に居住する方</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年12月時点の情報で作成しています。制度や必要な書類は変わることがあり、市区町村によってちがうため、最新の情報は各機関の案内をご確認ください。「引越ナビの目安」と書いたところは、公式の決まりではなく引越ナビとしての目安です。
   </p>
 </main>
 

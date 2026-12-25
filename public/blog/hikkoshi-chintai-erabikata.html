@@ -328,6 +328,13 @@ table tr:last-child td { border-bottom: none; }
 .tool-cta-text span { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
 .content .tool-cta a { flex: 0 0 auto; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 8px; }
 .content .tool-cta a:hover { opacity: 0.9; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -600,8 +607,19 @@ table tr:last-child td { border-bottom: none; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、国土交通省（宅地建物取引業者が受けることができる報酬の額、住宅・建築物の耐震化）、宅地建物取引業法（第35条）、ビレッジハウス（よくある質問）の公式情報をもとに、2026年10月時点の情報で作成しています。間取りの例や内見のチェック項目は引越ナビの目安です。初期費用や契約の条件は物件によって違うため、不動産会社の説明と契約書でご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月25日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">国土交通省：</span><a href="https://www.mlit.go.jp/totikensangyo/const/1_6_bf_000013.html" target="_blank" rel="noopener">不動産取引に関するお知らせ（仲介手数料の上限）</a></li>
+      <li><span class="src">国土交通省：</span><a href="https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_fr_000043.html" target="_blank" rel="noopener">住宅・建築物の耐震化について</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/327AC1000000176" target="_blank" rel="noopener">宅地建物取引業法（第35条）</a></li>
+      <li><span class="src">ビレッジハウス：</span>よくある質問</li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年10月時点の情報で作成しています。間取りの例や内見のチェック項目は引越ナビの目安です。初期費用や契約の条件は物件によって違うため、不動産会社の説明と契約書でご確認ください。
   </p>
 </main>
 

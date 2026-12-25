@@ -310,6 +310,13 @@ p { margin-bottom: 16px; }
 .content p a, .content td a, .content dd a, .content li a, .content .tip a, .content .warning a { text-decoration: underline; text-underline-offset: 3px; }
 .content .toc a { text-decoration: none; }
 .footer p a { text-decoration: underline; text-underline-offset: 3px; }
+.sources { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 40px 0 0; }
+.sources h2 { border: none; padding: 0; margin: 0 0 6px; font-size: 16px; }
+.sources .sources-note { font-size: 13px; color: var(--text-dim); margin: 0 0 8px; }
+.sources ul { list-style: none; padding: 0; margin: 0; }
+.sources li { font-size: 14px; line-height: 1.6; padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.sources li a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.sources .src { color: var(--text-dim); }
 </style>
 </head>
 <body>
@@ -554,8 +561,31 @@ p { margin-bottom: 16px; }
     </div>
   </div>
 
-  <p style="font-size: 14px; color: var(--text-dim); margin-top: 40px;">
-    ※ 本記事は、住民基本台帳法（第22条・第24条・第25条）、雇用保険法（第13条・第33条）、借地借家法（第38条）、児童手当法（第17条）、道路運送車両法（第12条）の条文と、国税庁（タックスアンサーNo.1234「転勤と住宅借入金等特別控除等」、住宅借入金等特別控除の再適用に関する質疑応答事例、確定申告の手引きの「生計を一にする」）、ハローワーク（特定受給資格者及び特定理由離職者の範囲の概要）、住宅金融支援機構（住所・氏名等の変更）、国土交通省（引越時期の分散のお願い、2026年3月19日の大臣会見）、こども家庭庁（児童手当制度のご案内）、日本年金機構、千葉市・札幌市（世帯変更届）の公式情報をもとに、2026年12月時点の情報で作成しています。制度や必要な書類は変わることがあり、会社の決まりや市区町村の扱いによってもちがうため、最新の情報は各機関と勤め先にご確認ください。
+  <div class="sources">
+    <h2>参照した公式ページ</h2>
+    <p class="sources-note">リンクは2026年12月25日に確認しました。新しいタブで開きます。</p>
+    <ul>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/342AC0000000081" target="_blank" rel="noopener">住民基本台帳法（第22条・第24条・第25条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/349AC0000000116" target="_blank" rel="noopener">雇用保険法（第13条・第33条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/403AC0000000090" target="_blank" rel="noopener">借地借家法（第38条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/346AC0000000073" target="_blank" rel="noopener">児童手当法（第17条）</a></li>
+      <li><span class="src">法令：</span><a href="https://laws.e-gov.go.jp/law/326AC0000000185" target="_blank" rel="noopener">道路運送車両法（第12条）</a></li>
+      <li><span class="src">国税庁：</span><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1234.htm" target="_blank" rel="noopener">No.1234 転勤と住宅借入金等特別控除等</a></li>
+      <li><span class="src">国税庁：</span><a href="https://www.nta.go.jp/law/shitsugi/shotoku/06/52.htm" target="_blank" rel="noopener">住宅借入金等特別控除の再適用の手続（質疑応答事例）</a></li>
+      <li><span class="src">国税庁：</span><a href="https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/03/order3/yogo/3-3_y03.htm" target="_blank" rel="noopener">「生計を一にする」とは（確定申告の手引き）</a></li>
+      <li><span class="src">ハローワーク：</span><a href="https://www.hellowork.mhlw.go.jp/insurance/insurance_range.html" target="_blank" rel="noopener">特定受給資格者及び特定理由離職者の範囲の概要</a></li>
+      <li><span class="src">住宅金融支援機構：</span><a href="https://www.jhf.go.jp/hensai/attention/index.html" target="_blank" rel="noopener">住所・氏名等の変更</a></li>
+      <li><span class="src">国土交通省：</span><a href="https://www.mlit.go.jp/report/press/jidosha04_hh_000324.html" target="_blank" rel="noopener">引越時期の分散に御協力をお願いします！（2025年2月12日）</a></li>
+      <li><span class="src">国土交通省：</span><a href="https://www.mlit.go.jp/report/interview/daijin260319.html" target="_blank" rel="noopener">大臣会見要旨（2026年3月19日）</a></li>
+      <li><span class="src">こども家庭庁：</span><a href="https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai" target="_blank" rel="noopener">児童手当制度のご案内</a></li>
+      <li><span class="src">日本年金機構：</span><a href="https://www.nenkin.go.jp/service/kokunen/kanyu/20120406.html" target="_blank" rel="noopener">年金に加入している方が引越したときの手続き</a></li>
+      <li><span class="src">千葉市：</span><a href="https://www.city.chiba.jp/shimin/shimin/kusei/setaihenko.html" target="_blank" rel="noopener">世帯変更届</a></li>
+      <li><span class="src">札幌市：</span><a href="https://www.city.sapporo.jp/s021/217187.html" target="_blank" rel="noopener">世帯変更届</a></li>
+    </ul>
+  </div>
+
+  <p style="font-size: 14px; color: var(--text-dim); margin-top: 20px;">
+    ※ 本記事は、上の公式ページなどの情報をもとに、2026年12月時点の情報で作成しています。制度や必要な書類は変わることがあり、会社の決まりや市区町村の扱いによってもちがうため、最新の情報は各機関と勤め先にご確認ください。
   </p>
 </main>
 
